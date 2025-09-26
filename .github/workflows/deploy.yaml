@@ -8,16 +8,16 @@ on:
 jobs:
     build:
       runs-on: ubuntu-latest
-    
-    steps:
-
+      steps:
       - name: Setting up
-        uses: actions/Checkout@v5
+        uses: actions/checkout@v4
       - name: Set up node
-        uses: actions/Checkout-node
+        uses: actions/setup-node@v4
+        with:
+            node-version: 24
       - name: dependencires install
-        runs: npm install
+        run: npm install
       - name: Testing
-        runs: npm run test
+        run: npm run test
       - name: Final
-        runs: npm run dev
+        run: npm run dev
