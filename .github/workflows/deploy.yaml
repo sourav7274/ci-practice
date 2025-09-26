@@ -1,0 +1,23 @@
+name: CI practtice workflow
+
+on:
+    push:
+        branches:
+            - main
+
+jobs:
+    build:
+      runs-on: ubuntu-latest
+    
+    steps:
+
+      - name: Setting up
+        uses: actions/Checkout@v5
+      - name: Set up node
+        uses: actions/Checkout-node
+      - name: dependencires install
+        runs: npm install
+      - name: Testing
+        runs: npm run test
+      - name: Final
+        runs: npm run dev
